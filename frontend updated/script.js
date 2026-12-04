@@ -533,7 +533,7 @@ if (predictionForm) {
         try {
 
             const response = await authenticatedFetch(
-                "https://bankplus-ai.onrender.com/predict",
+                "http://127.0.0.1:8000/predict",
                 {
                     method: "POST",
                     headers: {
@@ -562,7 +562,9 @@ if (predictionForm) {
             const probability = Number(result.probability);
 
             const threshold = Number(result.threshold);
-
+            if (!Number.isFinite(threshold) || threshold < 0 || threshold > 1) {
+    throw new Error("The API returned an invalid decision threshold.");
+}
             const probabilityPercentage =
                 result.probability_percentage !== undefined
                     ? Number(result.probability_percentage)
@@ -598,7 +600,8 @@ if (predictionForm) {
 
             const potentialText =
                 document.getElementById("potentialText");
-
+            const thresholdText =
+                 document.getElementById("thresholdText");
 
             predictionText.textContent = isYes ? "YES" : "NO";
 
@@ -617,7 +620,10 @@ if (predictionForm) {
 
             potentialText.textContent =
                 isYes ? "High Potential" : "Low Potential";
-
+            if (thresholdText) {
+    thresholdText.textContent =
+        (threshold * 100).toFixed(0) + "%";
+}
             potentialText.style.color =
                 isYes ? "#059669" : "#dc2626";
 
@@ -761,7 +767,7 @@ if (uploadCsvButton) {
         try {
 
             const response = await authenticatedFetch(
-                "https://bankplus-ai.onrender.com/predict-csv",
+                "http://127.0.0.1:8000/predict-csv",
                 {
                     method: "POST",
                     body: formData
@@ -1025,7 +1031,7 @@ async function loadCustomerHistoryData() {
         }
 
         const response = await authenticatedFetch(
-            `https://bankplus-ai.onrender.com/history?${params.toString()}`
+            `http://127.0.0.1:8000/history?${params.toString()}`
         );
 
         if (!response.ok) {
@@ -1111,8 +1117,18 @@ function displayHistoryPage() {
         ).toFixed(2);
 
         const predictionDate = record.predicted_at
-            ? new Date(record.predicted_at).toLocaleString()
-            : "N/A";
+    ? new Date(
+        record.predicted_at.replace(" ", "T") + "Z"
+      ).toLocaleString("en-IN", {
+          timeZone: "Asia/Kolkata",
+          day: "2-digit",
+          month: "2-digit",
+          year: "numeric",
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: true
+      })
+    : "N/A";
 
         const prediction = String(record.prediction ?? "N/A");
         const predictionColor = prediction.toLowerCase() === "yes"
@@ -1313,7 +1329,7 @@ async function loadReportsData() {
     try {
 
         const response = await authenticatedFetch(
-            "https://bankplus-ai.onrender.com/reports"
+            "http://127.0.0.1:8000/reports"
         );
 
         if (!response.ok) {

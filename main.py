@@ -60,12 +60,14 @@ app.add_middleware(
 )
 
 
+
 # --------------------------------
 # 2. LOAD SAVED MODEL
 # --------------------------------
 
 BASE_DIR = Path(__file__).resolve().parent
-MODEL_PATH = BASE_DIR / "bank_marketing_model_final.pkl"
+
+MODEL_PATH = BASE_DIR / "bank_marketing_model_final_0.59.pkl"
 
 if not MODEL_PATH.exists():
     raise FileNotFoundError(
@@ -77,9 +79,15 @@ saved_data = joblib.load(MODEL_PATH)
 model = saved_data["model"]
 threshold = float(saved_data["threshold"])
 
+if threshold != 0.59:
+    raise ValueError(
+        f"Expected threshold 0.59, but loaded {threshold}"
+    )
+
 print("Random Forest model loaded successfully!")
 print("Decision threshold:", threshold)
 print("Model classes:", model.classes_)
+
 
 # Manager login input
 class LoginRequest(BaseModel):
