@@ -1,0 +1,22 @@
+
+# Python virtual environment
+venv/
+.venv/
+
+# Python cache files
+__pycache__/
+*.pyc
+
+# Secret environment variables
+.env
+.env.*
+
+# VS Code settings
+.vscode/
+
+# Log files
+*.log
+
+frontend 2/
+create_password.py
+testdb.py

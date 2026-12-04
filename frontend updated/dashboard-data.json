@@ -1,0 +1,118 @@
+{
+  "source": "UCI Bank Marketing bank-additional-full.csv",
+  "records": 41176,
+  "duplicate_rows_removed": 12,
+  "subscribed": 4639,
+  "not_subscribed": 36537,
+  "subscription_rate": 11.27,
+  "campaign_contacts": 105735,
+  "average_age": 40.0,
+  "charts": {
+    "subscription": {
+      "labels": [
+        "Not subscribed",
+        "Subscribed"
+      ],
+      "values": [
+        36537,
+        4639
+      ]
+    },
+    "job": {
+      "labels": [
+        "student",
+        "retired",
+        "unemployed",
+        "admin.",
+        "management",
+        "unknown",
+        "technician",
+        "self-employed",
+        "housemaid",
+        "entrepreneur",
+        "services",
+        "blue-collar"
+      ],
+      "values": [
+        31.43,
+        25.26,
+        14.2,
+        12.97,
+        11.22,
+        11.21,
+        10.83,
+        10.49,
+        10.0,
+        8.52,
+        8.14,
+        6.9
+      ]
+    },
+    "month": {
+      "labels": [
+        "mar",
+        "apr",
+        "may",
+        "jun",
+        "jul",
+        "aug",
+        "sep",
+        "oct",
+        "nov",
+        "dec"
+      ],
+      "values": [
+        50.55,
+        20.49,
+        6.44,
+        10.51,
+        9.04,
+        10.61,
+        44.91,
+        43.93,
+        10.15,
+        48.9
+      ]
+    },
+    "contact": {
+      "labels": [
+        "cellular",
+        "telephone"
+      ],
+      "values": [
+        14.74,
+        5.23
+      ]
+    },
+    "outcome": {
+      "labels": [
+        "success",
+        "failure",
+        "nonexistent"
+      ],
+      "values": [
+        65.11,
+        14.23,
+        8.83
+      ]
+    },
+    "age": {
+      "labels": [
+        "18\u201324",
+        "25\u201334",
+        "35\u201344",
+        "45\u201354",
+        "55\u201364",
+        "65+"
+      ],
+      "values": [
+        1067,
+        13684,
+        13495,
+        8702,
+        3566,
+        662
+      ]
+    }
+  }
+}

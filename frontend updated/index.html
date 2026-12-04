@@ -1,0 +1,1069 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BankPulse AI | Banking Analytics</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">🏦</div>
+            <div class="brand-text">
+                <h2>BankPulse <span>AI</span></h2>
+                <p>Intelligent Banking Analytics</p>
+            </div>
+        </div>
+
+        <nav class="navigation">
+
+            <a href="#" class="nav-item" data-page="dashboard">
+                <span class="nav-icon">▦</span>
+                <span class="nav-text">Dashboard</span>
+            </a>
+
+            <a href="#" class="nav-item active" data-page="prediction">
+                <span class="nav-icon">✧</span>
+                <span class="nav-text">AI Prediction</span>
+            </a>
+
+            <a href="#" class="nav-item" data-page="bulkPredictions">
+                <span class="nav-icon">📁</span>
+                <span class="nav-text">Bulk Predictions</span>
+            </a>
+
+            <a href="#" class="nav-item" data-page="history">
+                <span class="nav-icon">◷</span>
+                <span class="nav-text">Customer History</span>
+            </a>
+
+            <a href="#" class="nav-item" data-page="reports">
+                <span class="nav-icon">▥</span>
+                <span class="nav-text">Reports & Analytics</span>
+            </a>
+
+            <a href="#" class="nav-item" data-page="users">
+                <span class="nav-icon">⚙</span>
+                <span class="nav-text">User Management</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="system-status">
+                <span class="online-dot"></span>
+                System Online
+            </div>
+            <p>BankPulse AI Prediction Engine</p>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOP HEADER -->
+        <header class="top-header">
+
+            <div class="header-title">
+                <h3>BankPulse AI</h3>
+                <p>Smarter Predictions. Better Banking.</p>
+            </div>
+
+            <div class="user-profile">
+                <span class="notification-icon">♧</span>
+
+                <div class="avatar">BM</div>
+
+                <div class="user-info">
+                    <strong>Bank Manager</strong>
+                    <p>Administrator</p>
+                </div>
+            </div>
+
+        </header>
+
+
+        <!-- ================= DASHBOARD PAGE ================= -->
+
+        <section class="page-view hidden" id="dashboardPage">
+
+            <div class="page-banner">
+                <div>
+                    <span class="banner-label">BANKING CAMPAIGN INTELLIGENCE</span>
+                    <h1>Banking Analytics <span>Dashboard</span></h1>
+                    <p>Understand customer subscriptions, campaign reach and banking trends.</p>
+                </div>
+                <div class="banner-icon">📊</div>
+            </div>
+
+            <div class="dashboard-toolbar">
+                <div>
+                    <h2>Campaign Performance Overview</h2>
+                    <p>Insights calculated from the cleaned Bank Marketing dataset.</p>
+                </div>
+                <span class="dataset-status" id="dashboardStatus">Loading dataset insights...</span>
+            </div>
+
+            <div class="stats-grid banking-stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-icon blue">👥</div>
+                    <p>Total Customers</p>
+                    <h2 id="totalCustomers">--</h2>
+                    <small>Unique records after duplicate removal</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon green">✓</div>
+                    <p>Subscribed Customers</p>
+                    <h2 id="subscribedCustomers">--</h2>
+                    <small>Customers with a term deposit subscription</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon orange">％</div>
+                    <p>Subscription Rate</p>
+                    <h2 id="subscriptionRate">--</h2>
+                    <small>Share of customers who subscribed</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon purple">☎</div>
+                    <p>Campaign Contacts</p>
+                    <h2 id="campaignContacts">--</h2>
+                    <small>Total contacts represented by campaign counts</small>
+                </div>
+
+            </div>
+
+            <div class="analytics-grid">
+
+                <div class="card chart-card">
+                    <div class="chart-heading">
+                        <div>
+                            <h3>Term Deposit Subscription</h3>
+                            <p>Subscribed vs not subscribed customers</p>
+                        </div>
+                    </div>
+                    <div class="chart-wrap">
+                        <canvas id="subscriptionChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="card chart-card">
+                    <div class="chart-heading">
+                        <div>
+                            <h3>Subscription by Contact Method</h3>
+                            <p>Subscription rate for each contact channel</p>
+                        </div>
+                    </div>
+                    <div class="chart-wrap">
+                        <canvas id="contactChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="card chart-card chart-card-wide">
+                    <div class="chart-heading">
+                        <div>
+                            <h3>Subscription by Job Category</h3>
+                            <p>Percentage of customers subscribing in each job category</p>
+                        </div>
+                    </div>
+                    <div class="chart-wrap chart-wrap-tall">
+                        <canvas id="jobChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="card chart-card">
+                    <div class="chart-heading">
+                        <div>
+                            <h3>Monthly Campaign Trends</h3>
+                            <p>Subscription rate by contact month</p>
+                        </div>
+                    </div>
+                    <div class="chart-wrap">
+                        <canvas id="monthChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="card chart-card">
+                    <div class="chart-heading">
+                        <div>
+                            <h3>Previous Campaign Outcome</h3>
+                            <p>Subscription rate by previous outcome</p>
+                        </div>
+                    </div>
+                    <div class="chart-wrap">
+                        <canvas id="outcomeChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="card chart-card chart-card-wide">
+                    <div class="chart-heading">
+                        <div>
+                            <h3>Customer Age Distribution</h3>
+                            <p>Number of customers in each age group</p>
+                        </div>
+                    </div>
+                    <div class="chart-wrap chart-wrap-tall">
+                        <canvas id="ageChart"></canvas>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="card dashboard-insight-note">
+                <h3>Business Insight</h3>
+                <p id="dashboardInsight">Dashboard insights will appear after the dataset is loaded.</p>
+                <small>
+                    Source: UCI Bank Marketing dataset. Duplicate rows are removed before calculating these figures.
+                    Historical campaign statistics are not live customer predictions.
+                </small>
+            </div>
+
+            <div class="card welcome-card">
+                <h2>Ready to evaluate an individual customer?</h2>
+                <p>
+                    Open AI Prediction to enter customer information and estimate
+                    the likelihood of subscribing to a term deposit.
+                </p>
+                <button class="primary-button" id="goToPrediction">
+                    Open AI Prediction
+                </button>
+            </div>
+
+        </section>
+
+
+        <!-- ================= AI PREDICTION PAGE ================= -->
+
+        <section class="page-view" id="predictionPage">
+
+            <div class="page-banner">
+                <div>
+                    <span class="banner-label">AI POWERED PLATFORM</span>
+                    <h1>BankPulse <span>AI</span></h1>
+                    <h2>Bank Marketing & Term Deposit Prediction</h2>
+                    <p>
+                        Identify potential customers using Machine Learning
+                        and improve marketing decisions.
+                    </p>
+                </div>
+
+                <div class="banner-icon">🏦</div>
+            </div>
+
+
+            <div class="dashboard-grid">
+
+                <!-- CUSTOMER INPUT FORM -->
+                <section class="card form-card">
+
+                    <div class="section-heading">
+                        <div class="heading-icon">👤</div>
+                        <div>
+                            <h2>AI Customer Prediction</h2>
+                            <p>
+                                Enter customer information to estimate
+                                subscription likelihood.
+                            </p>
+                        </div>
+                    </div>
+
+
+                    <form id="predictionForm">
+
+                        <!-- CUSTOMER PROFILE -->
+                        <div class="form-section">
+
+                            <div class="form-section-title">
+                                <span>👤</span>
+                                <div>
+                                    <h3>Customer Profile</h3>
+                                    <p>Personal and financial information</p>
+                                </div>
+                            </div>
+
+                            <div class="form-grid">
+
+                                <div class="form-group">
+                                    <label for="age">Customer Age *</label>
+                                    <input type="number" id="age"
+                                           min="18" max="120"
+                                           placeholder="Enter customer age"
+                                            required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="job">Job Type *</label>
+                                    <select id="job" required>
+                                        <option value="" disabled selected>Select Job Type</option>
+                                        <option value="admin.">Admin</option>
+                                        <option value="blue-collar">Blue Collar</option>
+                                        <option value="entrepreneur">Entrepreneur</option>
+                                        <option value="housemaid">Housemaid</option>
+                                        <option value="management">Management</option>
+                                        <option value="retired">Retired</option>
+                                        <option value="self-employed">Self Employed</option>
+                                        <option value="services">Services</option>
+                                        <option value="student">Student</option>
+                                        <option value="technician">Technician</option>
+                                        <option value="unemployed">Unemployed</option>
+                                        <option value="unknown">Unknown</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="marital">Marital Status *</label>
+                                    <select id="marital" required>
+                                        <option value="" disabled selected>Select Marital Status</option>
+                                        <option value="married">Married</option>
+                                        <option value="single">Single</option>
+                                        <option value="divorced">Divorced</option>
+                                        <option value="unknown">Unknown</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="education">Education *</label>
+                                    <select id="education" required>
+                                        <option value="" disabled selected>Select education qualification</option>
+                                        <option value="university.degree">University Degree</option>
+                                        <option value="high.school">High School</option>
+                                        <option value="basic.4y">Basic 4 Years</option>
+                                        <option value="basic.6y">Basic 6 Years</option>
+                                        <option value="basic.9y">Basic 9 Years</option>
+                                        <option value="professional.course">Professional Course</option>
+                                        <option value="illiterate">Illiterate</option>
+                                        <option value="unknown">Unknown</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="default">Credit Default *</label>
+                                    <select id="default" required>
+                                        <option value="no">No</option>
+                                        <option value="yes">Yes</option>
+                                        <option value="unknown">Unknown</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="housing">Housing Loan *</label>
+                                    <select id="housing" required>
+                                        <option value="no">No</option>
+                                        <option value="yes">Yes</option>
+                                        <option value="unknown">Unknown</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="loan">Personal Loan *</label>
+                                    <select id="loan" required>
+                                        <option value="no">No</option>
+                                        <option value="yes">Yes</option>
+                                        <option value="unknown">Unknown</option>
+                                    </select>
+                                </div>
+
+                            </div>
+                        </div>
+
+
+                        <!-- CAMPAIGN DETAILS -->
+                        <div class="form-section">
+
+                            <div class="form-section-title">
+                                <span>☎</span>
+                                <div>
+                                    <h3>Campaign Details</h3>
+                                    <p>Customer contact and previous campaign records</p>
+                                </div>
+                            </div>
+
+                            <div class="form-grid">
+
+                                <div class="form-group">
+                                    <label for="contact">Contact Type *</label>
+                                    <select id="contact" required>
+                                        <option value="cellular">Cellular</option>
+                                        <option value="telephone">Telephone</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="month">Contact Month *</label>
+                                    <select id="month" required>
+                                        <option value="may">May</option>
+                                        <option value="jun">June</option>
+                                        <option value="jul">July</option>
+                                        <option value="aug">August</option>
+                                        <option value="sep">September</option>
+                                        <option value="oct">October</option>
+                                        <option value="nov">November</option>
+                                        <option value="dec">December</option>
+                                        <option value="jan">January</option>
+                                        <option value="feb">February</option>
+                                        <option value="mar">March</option>
+                                        <option value="apr">April</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="day_of_week">Day of Week *</label>
+                                    <select id="day_of_week" required>
+                                        <option value="mon">Monday</option>
+                                        <option value="tue">Tuesday</option>
+                                        <option value="wed">Wednesday</option>
+                                        <option value="thu">Thursday</option>
+                                        <option value="fri">Friday</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="campaign">Campaign Contacts *</label>
+                                    <input type="number" id="campaign"
+                                           min="1" value="1" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="pdays">Days Since Previous Contact *</label>
+                                    <input type="number" id="pdays"
+                                           min="0" value="999" required>
+                                    <small>Enter 999 if never previously contacted.</small>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="previous">Previous Contacts *</label>
+                                    <input type="number" id="previous"
+                                           min="0" value="0" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="poutcome">Previous Outcome *</label>
+                                    <select id="poutcome" required>
+                                        <option value="nonexistent">No Previous Campaign</option>
+                                        <option value="success">Success</option>
+                                        <option value="failure">Failure</option>
+                                    </select>
+                                </div>
+
+                            </div>
+                        </div>
+
+
+                        <!-- ECONOMIC INDICATORS -->
+                        <div class="form-section">
+
+                            <div class="form-section-title">
+                                <span>📈</span>
+                                <div>
+                                    <h3>Economic Indicators</h3>
+                                    <p>Economic factors used by the ML model</p>
+                                </div>
+                            </div>
+
+                            <div class="form-grid">
+
+                                <div class="form-group">
+                                    <label for="emp_var_rate">Employment Variation Rate *</label>
+                                    <input type="number" id="emp_var_rate"
+                                           step="any" value="-1.8" required>
+                                    <small>Shows how employment levels are changing in the economy.</small>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="cons_price_idx">Consumer Price Index *</label>
+                                    <input type="number" id="cons_price_idx"
+                                           step="any" value="92.893" required>
+                                    <small>An index that tracks changes in the prices of goods and services.</small>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="cons_conf_idx">Consumer Confidence Index *</label>
+                                    <input type="number" id="cons_conf_idx"
+                                           step="any" value="-46.2" required>
+                                    <small>An indicator of how confident consumers feel about the economy.</small>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="euribor3m">Euribor 3 Month *</label>
+                                    <input type="number" id="euribor3m"
+                                           step="any" value="1.313" required>
+                                    <small>The three-month Euro interbank interest rate.</small>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="nr_employed">Number of Employed *</label>
+                                    <input type="number" id="nr_employed"
+                                           step="any" value="5099.1" required>
+                                    <small>An economic indicator representing the number of employed people.</small>
+                                </div>
+
+                            </div>
+                        </div>
+
+
+                        <button type="submit" id="predictButton" class="primary-button">
+                            ⚡ Predict Subscription
+                        </button>
+
+                    </form>
+
+                </section>
+
+
+                <!-- PREDICTION RESULT COLUMN -->
+                <section class="right-column">
+
+                    <div class="card result-card">
+
+                        <div class="result-heading">
+                            <span class="success-icon">✓</span>
+                            <h2>Prediction Result</h2>
+                        </div>
+
+                        <div id="resultContent" class="result-placeholder">
+                            <div class="placeholder-icon">✧</div>
+                            <h3>Waiting for Prediction</h3>
+                            <p>
+                                Enter customer details and click
+                                Predict Subscription.
+                            </p>
+                        </div>
+
+                        <div id="resultDisplay" class="result-display hidden">
+
+                            <div class="prediction-details">
+
+                                <div>
+                                    <h1 id="predictionText">YES</h1>
+                                    <p id="predictionMessage">
+                                        Customer is likely to subscribe.
+                                    </p>
+                                </div>
+
+                                <div class="probability">
+                                    <h1 id="probabilityText">0%</h1>
+                                    <p>Subscription Probability</p>
+                                </div>
+
+                            </div>
+
+                            <div class="progress-background">
+                                <div id="probabilityBar" class="progress-bar"></div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="card insights-card">
+
+                        <h3>Prediction Insights</h3>
+
+                        <div class="insights-grid">
+
+                            <div>
+                                <span>🎯</span>
+                                <h4 id="potentialText">Awaiting</h4>
+                                <p>Lead Potential</p>
+                            </div>
+
+                           
+
+                            
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="card information-card">
+
+                        <h3>About BankPulse AI</h3>
+
+                        <p>
+                            BankPulse AI uses a trained Random Forest
+                            classification model to estimate the likelihood
+                            of customers subscribing to a bank term deposit.
+                        </p>
+
+                        <div class="info-note">
+                            💡 Predictions support marketing decisions
+                            and do not guarantee customer behaviour.
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= BULK PREDICTIONS PAGE ================= -->
+
+        <section class="page-view hidden" id="bulkPredictionsPage">
+
+            <div class="page-banner">
+                <div>
+                    <span class="banner-label">BULK CUSTOMER ANALYTICS</span>
+                    <h1>Bulk <span>Predictions</span></h1>
+                    <p>
+                        Upload customer data and generate term deposit
+                        subscription predictions for multiple customers.
+                    </p>
+                </div>
+                <div class="banner-icon">📁</div>
+            </div>
+
+
+            <!-- CSV UPLOAD CARD -->
+            <div class="card csv-upload-card">
+
+                <div class="section-heading">
+                    <div class="heading-icon">📁</div>
+                    <div>
+                        <h2>Upload Customer Data</h2>
+                        <p>Upload a CSV file to predict multiple customers at once.</p>
+                    </div>
+                </div>
+
+                <div class="csv-upload-area">
+
+                    <div class="csv-upload-icon">📊</div>
+
+                    <h3>Upload Customer CSV File</h3>
+
+                    <p>
+                        Select a CSV file containing customer IDs
+                        and customer information.
+                    </p>
+
+                    <input type="file" id="csvFile" accept=".csv">
+
+                    <label for="csvFile" class="csv-file-label">
+                        Choose CSV File
+                    </label>
+
+                    <p id="csvFileName">No file selected</p>
+
+                    <button type="button" id="uploadCsvButton"
+                            class="primary-button">
+                        Upload and Generate Predictions
+                    </button>
+
+                </div>
+
+                <div id="csvUploadMessage"></div>
+
+            </div>
+
+
+            <!-- BULK PREDICTION RESULTS -->
+            <div class="card csv-upload-card hidden" id="csvResults">
+
+                <h2>Bulk Prediction Results</h2>
+
+                <div class="bulk-results-layout">
+
+                    <!-- CUSTOMER TABLE -->
+                    <div class="bulk-table-section">
+
+                        <h3>Customer Prediction Details</h3>
+
+                        <div class="bulk-table-wrapper">
+
+                            <table class="bulk-results-table">
+
+                                <thead>
+                                    <tr>
+                                        <th>Customer ID</th>
+                                        <th>Prediction</th>
+                                        <th>Probability</th>
+                                        
+                                    </tr>
+                                </thead>
+
+                                <tbody id="bulkResultsBody"></tbody>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- PREDICTION SUMMARY -->
+                    <div class="bulk-summary-section">
+
+                        <h3>Prediction Summary</h3>
+
+                        <div class="bulk-summary-grid">
+
+                            <div class="bulk-summary-item">
+                                <p>Total Customers</p>
+                                <h2 id="csvTotal">0</h2>
+                            </div>
+
+                            <div class="bulk-summary-item">
+                                <p>Predicted Yes</p>
+                                <h2 id="csvYes">0</h2>
+                            </div>
+
+                            <div class="bulk-summary-item">
+                                <p>Predicted No</p>
+                                <h2 id="csvNo">0</h2>
+                            </div>
+
+                            <div class="bulk-summary-item">
+                                <p>Average Probability</p>
+                                <h2 id="csvAverage">0%</h2>
+                            </div>
+
+                        </div>
+
+                        <p class="bulk-batch-info">
+                            Batch ID: <strong id="csvBatch">--</strong>
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <button type="button" id="downloadCsvButton"
+                        class="primary-button">
+                    Download Prediction Results
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- ================= END BULK PREDICTIONS PAGE ================= -->
+
+
+        <!-- ================= CUSTOMER HISTORY PAGE ================= -->
+
+<section class="page-view hidden" id="historyPage">
+
+    <div class="page-banner">
+        <h1>Customer History</h1>
+        <p>Review previous customer prediction activities.</p>
+    </div>
+
+    <div class="card">
+
+        <h2>Customer Prediction History</h2>
+
+        <div class="history-filters">
+
+            <input
+                type="text"
+                id="historySearch"
+                placeholder="Search by Customer ID"
+            >
+
+            <select id="historyPredictionFilter">
+                <option value="">All Predictions</option>
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+            </select>
+
+            <button type="button" id="historySearchButton">
+                Search
+            </button>
+
+            <button type="button" id="historyResetButton">
+                Reset
+            </button>
+
+            <button type="button" id="historySortButton">
+                Sort: Oldest First
+            </button>
+
+        </div>
+
+        <p id="historyMessage"></p>
+
+        <p class="history-total">
+            Total Records:
+            <strong id="historyTotal">0</strong>
+            <span id="historyShowing"></span>
+        </p>
+
+        <div class="table-container">
+
+            <table id="historyTable">
+                <thead>
+                    <tr>
+                        <th>Prediction ID</th>
+                        <th>Customer ID</th>
+                        <th>Age</th>
+                        <th>Job</th>
+                        <th>Education</th>
+                        <th>Prediction</th>
+                        <th>Probability</th>
+                        <th>Batch ID</th>
+                        <th>File Name</th>
+                        <th>Prediction Date &amp; Time</th>
+                    </tr>
+                </thead>
+
+                <tbody id="historyTableBody">
+                    <tr>
+                        <td colspan="10">Loading history...</td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </div>
+
+        <div class="history-pagination" id="historyPagination">
+            <button type="button" id="historyPreviousButton" disabled>
+                Previous
+            </button>
+
+            <span id="historyPageInfo">Page 1 of 1</span>
+
+            <button type="button" id="historyNextButton" disabled>
+                Next
+            </button>
+        </div>
+
+    </div>
+
+</section>
+
+        
+
+        <!-- ================= END CUSTOMER HISTORY PAGE ================= -->
+
+
+        <!-- ================= REPORTS PAGE ================= -->
+
+        
+<!-- =====================================
+     REPORTS AND ANALYTICS PAGE
+===================================== -->
+
+<section class="page-view hidden" id="reportsPage">
+
+    <!-- Page Banner -->
+    <div class="page-banner">
+        <div>
+            <span class="banner-label">BANKING INSIGHTS</span>
+            <h1>Reports & Analytics</h1>
+            <p>Understand prediction results and marketing performance.</p>
+        </div>
+
+        <div class="banner-icon">📈</div>
+    </div>
+
+
+    <!-- Refresh Button -->
+    <div class="reports-header">
+        <div>
+            <h2>Prediction Overview</h2>
+            <p>Overall customer prediction statistics</p>
+        </div>
+
+        <button type="button" id="refreshReportsButton">
+            ↻ Refresh Reports
+        </button>
+    </div>
+
+    <p id="reportsMessage"></p>
+
+
+    <!-- Summary Cards -->
+    <div class="reports-summary-grid">
+
+        <div class="report-stat-card">
+            <div class="report-stat-icon">👥</div>
+            <h3>Total Predictions</h3>
+            <h2 id="reportTotal">0</h2>
+            <p>All customer predictions</p>
+        </div>
+
+        <div class="report-stat-card">
+            <div class="report-stat-icon">✅</div>
+            <h3>Yes Predictions</h3>
+            <h2 id="reportYes">0</h2>
+            <p>Customers likely to subscribe</p>
+        </div>
+
+        <div class="report-stat-card">
+            <div class="report-stat-icon">❌</div>
+            <h3>No Predictions</h3>
+            <h2 id="reportNo">0</h2>
+            <p>Customers unlikely to subscribe</p>
+        </div>
+
+        <div class="report-stat-card">
+            <div class="report-stat-icon">📊</div>
+            <h3>Average Probability</h3>
+            <h2 id="reportAverage">0%</h2>
+            <p>Average prediction probability</p>
+        </div>
+
+    </div>
+
+
+    <!-- Charts Section -->
+    <div class="reports-charts-grid">
+
+        <!-- Prediction Distribution -->
+        <div class="card report-chart-card">
+            <h2>Prediction Distribution</h2>
+            <p>Comparison of Yes and No predictions</p>
+
+            <div class="report-chart-container">
+                <canvas id="predictionDistributionChart"></canvas>
+            </div>
+        </div>
+
+
+        <!-- Prediction Percentage -->
+        <div class="card report-chart-card">
+            <h2>Prediction Percentage</h2>
+            <p>Percentage of Yes and No predictions</p>
+
+            <div class="report-chart-container">
+                <canvas id="predictionPercentageChart"></canvas>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- CSV Batch History -->
+    <div class="card report-batch-card">
+
+        <div class="report-table-heading">
+            <div>
+                <h2>CSV Batch Reports</h2>
+                <p>View prediction statistics for each uploaded CSV file.</p>
+            </div>
+        </div>
+
+        <div class="table-container">
+
+            <table id="reportsBatchTable">
+
+                <thead>
+                    <tr>
+                        <th>Batch ID</th>
+                        <th>File Name</th>
+                        <th>Total Records</th>
+                        <th>Predictions</th>
+                        <th>Yes Count</th>
+                        <th>No Count</th>
+                        <th>Upload Date</th>
+                    </tr>
+                </thead>
+
+                <tbody id="reportsBatchBody">
+
+                    <tr>
+                        <td colspan="7">Loading batch reports...</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+        <!-- ================= USER MANAGEMENT PAGE ================= -->
+
+        <section class="page-view hidden" id="usersPage">
+
+            <div class="page-banner">
+                <div>
+                    <span class="banner-label">SYSTEM ADMINISTRATION</span>
+                    <h1>User Management</h1>
+                    <p>Manage users and their access to BankPulse AI.</p>
+                </div>
+                <div class="banner-icon">⚙</div>
+            </div>
+
+            <div class="card">
+
+                <h2 class="user-management-title">Stakeholder Roles</h2>
+
+                <p class="user-management-description">
+                    The proposed system includes four stakeholder roles.
+                    Login and role-based permissions will be implemented
+                    in a later development phase.
+                </p>
+
+                <div class="role-grid">
+
+                    <div class="role-card">
+                        <div class="role-icon">🛡️</div>
+                        <h3>Admin</h3>
+                        <p>Manages users and system access.</p>
+                    </div>
+
+                    <div class="role-card">
+                        <div class="role-icon">📊</div>
+                        <h3>Marketing Manager</h3>
+                        <p>Monitors predictions and marketing performance.</p>
+                    </div>
+
+                    <div class="role-card">
+                        <div class="role-icon">👤</div>
+                        <h3>Marketing Officer</h3>
+                        <p>Enters customer information and gets predictions.</p>
+                    </div>
+
+                    <div class="role-card">
+                        <div class="role-icon">🏦</div>
+                        <h3>Branch Manager</h3>
+                        <p>Reviews potential customers and branch activity.</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer>
+            BankPulse AI | Intelligent Banking Analytics
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- CHART JS -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- MAIN JAVASCRIPT -->
+<script src="script.js"></script>
+
+</body>
+</html>
