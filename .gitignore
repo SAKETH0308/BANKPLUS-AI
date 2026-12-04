@@ -20,3 +20,4 @@ __pycache__/
 frontend 2/
 create_password.py
 testdb.py
+bankpulse_backup.sql

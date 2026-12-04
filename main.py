@@ -20,7 +20,7 @@ from pathlib import Path
 from database import get_connection
 
 # Load environment variables from .env
-load_dotenv()
+load_dotenv(override=True)
 
 # Secret key for JWT authentication
 SECRET_KEY = os.getenv("SECRET_KEY")
