@@ -533,7 +533,7 @@ if (predictionForm) {
         try {
 
             const response = await authenticatedFetch(
-                "http://127.0.0.1:8000/predict",
+                "https://bankplus-ai.onrender.com/predict/predict",
                 {
                     method: "POST",
                     headers: {
@@ -767,7 +767,7 @@ if (uploadCsvButton) {
         try {
 
             const response = await authenticatedFetch(
-                "http://127.0.0.1:8000/predict-csv",
+                "https://bankplus-ai.onrender.com/predict/predict-csv",
                 {
                     method: "POST",
                     body: formData
@@ -1031,7 +1031,7 @@ async function loadCustomerHistoryData() {
         }
 
         const response = await authenticatedFetch(
-            `http://127.0.0.1:8000/history?${params.toString()}`
+            `https://bankplus-ai.onrender.com/predict/history?${params.toString()}`
         );
 
         if (!response.ok) {
@@ -1329,7 +1329,7 @@ async function loadReportsData() {
     try {
 
         const response = await authenticatedFetch(
-            "http://127.0.0.1:8000/reports"
+            "https://bankplus-ai.onrender.com/predict/predict/reports"
         );
 
         if (!response.ok) {
