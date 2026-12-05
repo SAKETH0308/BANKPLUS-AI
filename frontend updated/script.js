@@ -1476,10 +1476,18 @@ async function loadReportsData() {
             batchBody.innerHTML = data.batches.map(batch => {
 
                 const uploadDate = batch.uploaded_at
-                    ? new Date(
-                        String(batch.uploaded_at).replace(" ", "T")
-                    ).toLocaleString()
-                    : "N/A";
+    ? new Date(
+        String(batch.uploaded_at).replace(" ", "T") + "Z"
+      ).toLocaleString("en-IN", {
+          timeZone: "Asia/Kolkata",
+          day: "2-digit",
+          month: "2-digit",
+          year: "numeric",
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: true
+      })
+    : "N/A";
 
                 return `
                     <tr>
